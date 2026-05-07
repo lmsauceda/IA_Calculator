@@ -4,25 +4,109 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AI Math Assistant</title>
+
     <link rel="stylesheet" href="css/style.css">
-    <script src="js/script.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/11.8.0/math.min.js"></script>
 </head>
+
 <body>
-    <div class="wrapper">
-        <div class="main-container">
-            <div class="history-container">
-                <div id="history" class="history"><strong>Calculation History:</strong></div>
-                <button class="clear-btn" onclick="clearHistory()">Clear History</button>
-            </div>
-            <div class="content">
-                <div class="header">AI Math Assistant</div>
-                <div class="input-container">
-                    <input type="text" id="mathInput" class="input-box" placeholder="Enter a math expression">
-                    <button class="btn" onclick="calculate()">&#10148;</button>
-                </div>
-                <div id="output" class="output"></div>
-            </div>
+
+<div class="wrapper">
+
+    <div class="main-container">
+
+        <!-- HISTORIAL -->
+        <div class="history-container">
+
+            <h2>History</h2>
+
+            <div id="history" class="history"></div>
+
+            <button class="clear-btn" onclick="clearHistory()">
+                Clear History
+            </button>
+
         </div>
+
+        <!-- CONTENIDO -->
+        <div class="content">
+
+            <div class="header">
+                AI Math Assistant
+            </div>
+
+            <div class="description">
+                Smart calculator capable of solving algebra equations.
+            </div>
+
+            <!-- INPUT -->
+            <div class="input-container">
+
+                <input
+                    type="text"
+                    id="mathInput"
+                    class="input-box"
+                    placeholder="Example: 2x + 3 = 7"
+                >
+
+                <button class="btn" onclick="calculate()">
+                    =
+                </button>
+
+            </div>
+
+            <!-- BOTONES -->
+            <div class="buttons">
+
+                <button onclick="insertValue('7')">7</button>
+                <button onclick="insertValue('8')">8</button>
+                <button onclick="insertValue('9')">9</button>
+                <button onclick="insertValue('/')">÷</button>
+
+                <button onclick="insertValue('4')">4</button>
+                <button onclick="insertValue('5')">5</button>
+                <button onclick="insertValue('6')">6</button>
+                <button onclick="insertValue('*')">×</button>
+
+                <button onclick="insertValue('1')">1</button>
+                <button onclick="insertValue('2')">2</button>
+                <button onclick="insertValue('3')">3</button>
+                <button onclick="insertValue('-')">−</button>
+
+                <button onclick="insertValue('0')">0</button>
+                <button onclick="insertValue('.')">.</button>
+                <button onclick="insertValue('+')">+</button>
+                <button onclick="insertValue('^')">x²</button>
+
+                <button onclick="insertSqrt()">√</button>
+                <button onclick="insertValue('x')">x</button>
+                <button onclick="insertValue('(')">(</button>
+                <button onclick="insertValue(')')">)</button>
+
+                <button class="special-btn" onclick="clearInput()">
+                    C
+                </button>
+
+                <button class="special-btn" onclick="calculate()">
+                    Solve
+                </button>
+
+            </div>
+
+            <!-- RESULTADO -->
+            <div id="output" class="output"></div>
+
+            <!-- PROCEDIMIENTO -->
+            <div id="steps" class="steps"></div>
+
+        </div>
+
     </div>
+
+</div>
+
+<script src="js/script.js"></script>
+
 </body>
 </html>
